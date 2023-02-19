@@ -44,7 +44,8 @@ can be replaced and be calculated as radius to be a circle form.
 During segmentation, many small segments were created as artifacts. The NavGridOptimizer will optimize the graph by removing segments that are smaller than the value defined in the minSectorSqr parameter.
 However, before removing a segment, we ensure that the segments connected to it will be connected to each other. Otherwise, we may encounter a situation where simply removing the segment will break the linkage of the graph:
 
-![image](https://user-images.githubusercontent.com/7633163/219903331-30c2603c-4d39-45be-a5f3-5647a571e647.png) 
+![image](https://user-images.githubusercontent.com/7633163/219903331-30c2603c-4d39-45be-a5f3-5647a571e647.png)
+
 (the gray zone indicates that segment was removed with links and the nodes from segments 17/18 is not linked to bottom 0/0 segments)
 
 ## Graph Exploration Algo
