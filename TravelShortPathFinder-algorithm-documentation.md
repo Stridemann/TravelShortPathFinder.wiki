@@ -54,6 +54,7 @@ The algorithm's core idea is to select the next point based on a priority calcul
 <img src="https://user-images.githubusercontent.com/7633163/219964929-1e35a8b6-e57c-4195-9fed-1be22244bb12.png" width="600">
 
 After that, we perform [BFS](https://en.wikipedia.org/wiki/Breadth-first_search) again from the End point, spreading and updating the distance (the **PriorityFromEndDistance** property) from the End point to all other nodes:
+
 <img src="https://user-images.githubusercontent.com/7633163/219965074-7e1a7222-9db6-44fa-9218-84a2726c572d.gif" width="600">
 
 Now that we have an initial priority to reference when selecting the next point, points with higher values are given higher priority and are therefore executed first.
@@ -64,6 +65,7 @@ Now that we have an initial priority to reference when selecting the next point,
 It's important to note that player pathfinding should be implemented on the user side, outside of this algorithm. The next point provided by the algorithm may not be the closest point for the player to navigate to and could be located in any part of the map.
 
 As the player moves, it has a visibility radius (specified by the **Settings.PlayerVisibilityRadius**) that marks all nodes within the radius as "Seen." 
+
 ![PlayerRadius](https://user-images.githubusercontent.com/7633163/219965201-28a49d66-80bd-42dd-a20c-5f39949b0f30.png)
 
 The GraphMapExplorer.Update(Vector2 playerPos) method should be called regularly, like a default update routine. This method has built-in optimization to avoid running the algorithm on every frame, but only when necessary.
