@@ -77,6 +77,21 @@ Graph splitting is a common occurrence that happens when all nodes that hold mul
 ### Next node calculation
 The next node is selected using the **INextNodeSelector** interface. The default implementation is the **DefaultNextNodeSelector**, which chooses the **GraphPart** closest to the player with the smallest number of nodes. From the selected part, we choose the farthest node from the end that is also closer to the player.
 
+# Benchmarks
+Tested on three different size cases using [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet)
+
+(the **Total** parameter mean the total time of all the N calls of GetNextPoint to complete the map)
+
+<img src="https://user-images.githubusercontent.com/7633163/219966615-0a08d960-aba3-477c-9a30-59591dadf114.png" width="600">
+
+***
+
+<img src="https://user-images.githubusercontent.com/7633163/219966621-4d10a5c4-7b58-4f4f-8d75-337ec64569d8.png" width="600">
+
+***
+
+<img src="https://user-images.githubusercontent.com/7633163/219966624-4d0ec7a5-723d-4c77-9509-b50080641e65.png" width="600">
+
 # Possible improvements
 Since this algorithm is fast enough, we can utilize dynamic programming and various strategies to determine which one provides the quickest route.
 
