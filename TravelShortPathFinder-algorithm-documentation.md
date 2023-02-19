@@ -24,6 +24,7 @@ The main objective is to create a two-dimensional array that represents the navi
 * PossibleSegment
 * PossibleSegmentStart
 * PossibleSegmentPassed
+
 When we create an array (from an image, text, etc.), only the first two states are used. The rest are used by the segmentation algorithm.To create the array, we use the NavGridProvider.FromBitmap(Bitmap) utility method.
 
 ## Segmentation & Graph creation
