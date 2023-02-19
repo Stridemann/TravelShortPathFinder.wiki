@@ -57,6 +57,7 @@ After that, we perform [BFS](https://en.wikipedia.org/wiki/Breadth-first_search)
 <img src="https://user-images.githubusercontent.com/7633163/219965074-7e1a7222-9db6-44fa-9218-84a2726c572d.gif" width="600">
 
 Now that we have an initial priority to reference when selecting the next point, points with higher values are given higher priority and are therefore executed first.
+
 <img src="https://user-images.githubusercontent.com/7633163/219965090-f959472f-dd0d-4ee8-bea8-e945709e6941.png" width="600">
 
 ### Player movement
