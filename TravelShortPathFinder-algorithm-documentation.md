@@ -68,22 +68,22 @@ As the player moves, it has a visibility radius (specified by the **Settings.Pla
 
 ![PlayerRadius](https://user-images.githubusercontent.com/7633163/219965201-28a49d66-80bd-42dd-a20c-5f39949b0f30.png)
 
-The GraphMapExplorer.Update(Vector2 playerPos) method should be called regularly, like a default update routine. This method has built-in optimization to avoid running the algorithm on every frame, but only when necessary.
+The **GraphMapExplorer.Update(Vector2 playerPos)** method should be called regularly, like a default update routine. This method has built-in optimization to avoid running the algorithm on every frame, but only when necessary.
 ### Graph splitting
-Graph splitting is a common occurrence that happens when all nodes that hold multiple leaves/roads of the graph - which keep the graph as a whole - are marked as "Visible." This can cause the graph to split into multiple parts (GraphPart). According to the default implementation of the DefaultNextNodeSelector, these smaller parts of the graph will have a higher priority when choosing the next point.
+Graph splitting is a common occurrence that happens when all nodes that hold multiple leaves/roads of the graph - which keep the graph as a whole - are marked as "Visible." This can cause the graph to split into multiple parts (**GraphPart**). According to the default implementation of the DefaultNextNodeSelector, these smaller parts of the graph will have a higher priority when choosing the next point.
 
 ![GraphSplit](https://user-images.githubusercontent.com/7633163/219965430-a80fdfa3-7ac3-4692-86ad-2d7858cfb0a2.png)
 
 ### Next node calculation
-The next node is selected using the INextNodeSelector interface. The default implementation is the DefaultNextNodeSelector, which chooses the GraphPart closest to the player with the smallest number of nodes. From the selected part, we choose the farthest node from the end that is also closer to the player.
+The next node is selected using the **INextNodeSelector** interface. The default implementation is the **DefaultNextNodeSelector**, which chooses the **GraphPart** closest to the player with the smallest number of nodes. From the selected part, we choose the farthest node from the end that is also closer to the player.
 
 # Possible improvements
 Since this algorithm is fast enough, we can utilize dynamic programming and various strategies to determine which one provides the quickest route.
 
 ## Marked as visited nodes behind the wall
-As the player moves, all nodes within the player view radius (Settings.PlayerVisibilityRadius) will be marked as "Visited," even if they are located behind walls. To address this issue, we can check the distance between the player and the node by path. To do this in an efficient manner, we can compare the Node.PriorityFromEndDistance from the player node segment they are standing in (from Graph.MapSegmentMatrix[x,y]) and the target node. If the distance is too great, we can skip that node.
+As the player moves, all nodes within the player view radius (**Settings.PlayerVisibilityRadius**) will be marked as "Visited," even if they are located behind walls. To address this issue, we can check the distance between the player and the node by path. To do this in an efficient manner, we can compare the **Node.PriorityFromEndDistance** from the player node segment they are standing in (from **Graph.MapSegmentMatrix[x,y]**) and the target node. If the distance is too great, we can skip that node.
 
-## Double speed of segmentation
+## Double the speed of segmentation
 We can speed up the segmentation if we process the points through one by enabling setting option **Settings.FastSegmentationThroughOnePoint** to true.
 It will force processing the points only on diagonal:
 
