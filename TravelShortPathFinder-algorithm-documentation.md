@@ -89,12 +89,12 @@ It will force processing the points only on diagonal:
 
 **NavGridSegmentator**:
 ```
-if (!_settings.FastSegmentationThroughOnePoint)**
+if (!_settings.FastSegmentationThroughOnePoint)
 {
-       **node.Stack.Push(point with { X = point.X + 1 });**
-       **node.Stack.Push(point with { X = point.X - 1 });**
-       **node.Stack.Push(point with { Y = point.Y + 1 });**
-       **node.Stack.Push(point with { Y = point.Y - 1 });**
+       node.Stack.Push(point with { X = point.X + 1 });
+       node.Stack.Push(point with { X = point.X - 1 });
+       node.Stack.Push(point with { Y = point.Y + 1 });
+       node.Stack.Push(point with { Y = point.Y - 1 });
 }
 node.Stack.Push(new Point(point.X + 1, point.Y + 1));
 node.Stack.Push(new Point(point.X + 1, point.Y - 1));
