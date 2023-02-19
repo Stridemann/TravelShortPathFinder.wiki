@@ -9,7 +9,7 @@ The algorithm does not have a strict, sequential path output. It is adaptive and
 
 The core algorithm does not provide the shortest path directly, but it does provide the point to which the player should move. As the player moves, the algorithm will mark the graph nodes as "Passed" within the player's view radius, which will trigger the algorithm to provide a new point to move towards.
 
-If you need the shortest sequential path as a result, then a simulation is required. You can use the AlgorithmUtils.GetShortestPath() function to obtain the full path.
+If you need the shortest sequential path as a result, then a simulation is required. You can use the **AlgorithmUtils.GetShortestPath()** function to obtain the full path.
 
 # Methodology
 The main idea of the algorithm is to transform the navigation grid into a graph using segmentation and then apply an exploration algorithm to an optimized graph.
@@ -25,7 +25,7 @@ The main objective is to create a two-dimensional array that represents the navi
 * PossibleSegmentStart
 * PossibleSegmentPassed
 
-When we create an array (from an image, text, etc.), only the first two states are used. The rest are used by the segmentation algorithm.To create the array, we use the NavGridProvider.FromBitmap(Bitmap) utility method.
+When we create an array (from an image, text, etc.), only the first two states are used. The rest are used by the segmentation algorithm.To create the array, we use the **NavGridProvider.FromBitmap(Bitmap)** utility method.
 
 ## Segmentation & Graph creation
 The idea is to initiate a "thunderstorm" algorithm from the "StartPoint" that will spread through all connected areas via the nearest connected pixels, marking them with the "Passed" flag, and splitting the entire area into segments. After each iteration, we will connect segments that are in touch with each other, creating a graph.
