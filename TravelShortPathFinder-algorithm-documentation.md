@@ -33,15 +33,16 @@ The idea is to initiate a "thunderstorm" algorithm from the "StartPoint" that wi
 
 Each segment is defined as a square model, but it can be modified to use any shape. 
 Segment model is defined in NavGridSegmentator.DoSpread, lines:
-
-`if (absX > _segmentSquareSize || absY > _segmentSquareSize)`
-
-`if (absX == _segmentSquareSize || absY == _segmentSquareSize)`
+```
+if (absX > _segmentSquareSize || absY > _segmentSquareSize)
+...
+if (absX == _segmentSquareSize || absY == _segmentSquareSize)
+```
 
 can be replaced and be calculated as radius to be a circle form.
 
 ## Graph optimization
-During segmentation, many small segments were created as artifacts. The NavGridOptimizer will optimize the graph by removing segments that are smaller than the value defined in the minSectorSqr parameter.
+During segmentation, many small segments were created as artifacts. The **NavGridOptimizer** will optimize the graph by removing segments that are smaller than the value defined in the minSectorSqr parameter.
 However, before removing a segment, we ensure that the segments connected to it will be connected to each other. Otherwise, we may encounter a situation where simply removing the segment will break the linkage of the graph:
 
 ![image](https://user-images.githubusercontent.com/7633163/219903331-30c2603c-4d39-45be-a5f3-5647a571e647.png)
@@ -49,4 +50,51 @@ However, before removing a segment, we ensure that the segments connected to it 
 (the gray zone indicates that segment was removed with links and the nodes from segments 17/18 is not linked to bottom 0/0 segments)
 
 ## Graph Exploration Algo
-TODO
+The algorithm's core idea is to select the next point based on a priority calculated during runtime. The probability of choosing a point depends on its distance from the player, how far it is from the starting point along the path (using default well known [BFS](https://en.wikipedia.org/wiki/Breadth-first_search)), and the part of the split graph it belongs to (with smaller parts having higher priority).The first step after segmentation is to run [BFS](https://en.wikipedia.org/wiki/Breadth-first_search) and locate the farthest point (End) from the starting point:
+<img src="https://user-images.githubusercontent.com/7633163/219964929-1e35a8b6-e57c-4195-9fed-1be22244bb12.png" width="600">
+
+After that, we perform [BFS](https://en.wikipedia.org/wiki/Breadth-first_search) again from the End point, spreading and updating the distance (the **PriorityFromEndDistance** property) from the End point to all other nodes:
+<img src="https://user-images.githubusercontent.com/7633163/219965074-7e1a7222-9db6-44fa-9218-84a2726c572d.gif" width="600">
+
+Now that we have an initial priority to reference when selecting the next point, points with higher values are given higher priority and are therefore executed first.
+<img src="https://user-images.githubusercontent.com/7633163/219965090-f959472f-dd0d-4ee8-bea8-e945709e6941.png" width="600">
+
+### Player movement
+It's important to note that player pathfinding should be implemented on the user side, outside of this algorithm. The next point provided by the algorithm may not be the closest point for the player to navigate to and could be located in any part of the map.
+
+As the player moves, it has a visibility radius (specified by the **Settings.PlayerVisibilityRadius**) that marks all nodes within the radius as "Seen." 
+![PlayerRadius](https://user-images.githubusercontent.com/7633163/219965201-28a49d66-80bd-42dd-a20c-5f39949b0f30.png)
+
+The GraphMapExplorer.Update(Vector2 playerPos) method should be called regularly, like a default update routine. This method has built-in optimization to avoid running the algorithm on every frame, but only when necessary.
+### Graph splitting
+Graph splitting is a common occurrence that happens when all nodes that hold multiple leaves/roads of the graph - which keep the graph as a whole - are marked as "Visible." This can cause the graph to split into multiple parts (GraphPart). According to the default implementation of the DefaultNextNodeSelector, these smaller parts of the graph will have a higher priority when choosing the next point.
+
+![GraphSplit](https://user-images.githubusercontent.com/7633163/219965430-a80fdfa3-7ac3-4692-86ad-2d7858cfb0a2.png)
+
+### Next node calculation
+The next node is selected using the INextNodeSelector interface. The default implementation is the DefaultNextNodeSelector, which chooses the GraphPart closest to the player with the smallest number of nodes. From the selected part, we choose the farthest node from the end that is also closer to the player.
+
+# Possible improvements
+Since this algorithm is fast enough, we can utilize dynamic programming and various strategies to determine which one provides the quickest route.
+
+## Marked as visited nodes behind the wall
+As the player moves, all nodes within the player view radius (Settings.PlayerVisibilityRadius) will be marked as "Visited," even if they are located behind walls. To address this issue, we can check the distance between the player and the node by path. To do this in an efficient manner, we can compare the Node.PriorityFromEndDistance from the player node segment they are standing in (from Graph.MapSegmentMatrix[x,y]) and the target node. If the distance is too great, we can skip that node.
+
+## Double speed of segmentation
+We can speed up the segmentation if we process the points through one by enabling setting option **Settings.FastSegmentationThroughOnePoint** to true.
+It will force processing the points only on diagonal:
+
+**NavGridSegmentator**:
+```
+if (!_settings.FastSegmentationThroughOnePoint)**
+{
+       **node.Stack.Push(point with { X = point.X + 1 });**
+       **node.Stack.Push(point with { X = point.X - 1 });**
+       **node.Stack.Push(point with { Y = point.Y + 1 });**
+       **node.Stack.Push(point with { Y = point.Y - 1 });**
+}
+node.Stack.Push(new Point(point.X + 1, point.Y + 1));
+node.Stack.Push(new Point(point.X + 1, point.Y - 1));
+node.Stack.Push(new Point(point.X - 1, point.Y + 1));
+node.Stack.Push(new Point(point.X - 1, point.Y - 1));
+```
