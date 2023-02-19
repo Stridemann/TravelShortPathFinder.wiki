@@ -14,7 +14,7 @@ If you need the shortest sequential path as a result, then a simulation is requi
 # Methodology
 The main idea of the algorithm is to transform the navigation grid into a graph using segmentation and then apply an exploration algorithm to an optimized graph.
 
-![TravelShortPathFinderDiagram](https://user-images.githubusercontent.com/7633163/219903282-0d4d5c0c-8a89-4597-9f84-8e85124a28af.png)
+![TravelShortPathFinder](https://user-images.githubusercontent.com/7633163/219966868-8e516e41-a31e-44b8-9919-e130c745c560.png)
 
 ## Nav Grid Creation
 The main objective is to create a two-dimensional array that represents the navigation grid. Each cell in the array represents a state and has the following flags:
@@ -50,6 +50,9 @@ However, before removing a segment, we ensure that the segments connected to it 
 (the gray zone indicates that segment was removed with links and the nodes from segments 17/18 is not linked to bottom 0/0 segments)
 
 ## Graph Exploration Algo
+
+![GraphExplorationAlgo](https://user-images.githubusercontent.com/7633163/219966972-9dc587c7-246b-410f-af5d-cac7c2ad3606.png)
+
 The algorithm's core idea is to select the next point based on a priority calculated during runtime. The probability of choosing a point depends on its distance from the player, how far it is from the starting point along the path (using default well known [BFS](https://en.wikipedia.org/wiki/Breadth-first_search)), and the part of the split graph it belongs to (with smaller parts having higher priority).The first step after segmentation is to run [BFS](https://en.wikipedia.org/wiki/Breadth-first_search) and locate the farthest point (End) from the starting point:
 <img src="https://user-images.githubusercontent.com/7633163/219964929-1e35a8b6-e57c-4195-9fed-1be22244bb12.png" width="600">
 
