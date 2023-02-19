@@ -67,7 +67,7 @@ Now that we have an initial priority to reference when selecting the next point,
 ### Player movement
 It's important to note that player pathfinding should be implemented on the user side, outside of this algorithm. The next point provided by the algorithm may not be the closest point for the player to navigate to and could be located in any part of the map.
 
-As the player moves, it has a visibility radius (specified by the **Settings.PlayerVisibilityRadius**) that marks all nodes within the radius as "Seen." 
+As the player moves, it has a visibility radius (specified by the **Settings.PlayerVisibilityRadius**) that marks all nodes within the radius as "Seen".
 
 ![PlayerRadius](https://user-images.githubusercontent.com/7633163/219965201-28a49d66-80bd-42dd-a20c-5f39949b0f30.png)
 
