@@ -100,7 +100,7 @@ Tested on three different size cases using [BenchmarkDotNet](https://github.com/
 Since this algorithm is fast enough, we can utilize dynamic programming and various strategies to determine which one provides the quickest route.
 
 ## Marked as visited nodes behind the wall
-As the player moves, all nodes within the player view radius (**Settings.PlayerVisibilityRadius**) will be marked as "Visited," even if they are located behind walls. To address this issue, we can check the distance between the player and the node by path. To do this in an efficient manner, we can compare the **Node.PriorityFromEndDistance** from the player node segment they are standing in (from **Graph.MapSegmentMatrix[x,y]**) and the target node. If the distance is too great, we can skip that node.
+As the player moves, all nodes within the player view radius (**Settings.PlayerVisibilityRadius**) will be marked as "Visited," even if they are located behind walls. To fix this issue, we can check the distance between the player and the node by path. To do this in an efficient manner, we can compare the **Node.PriorityFromEndDistance** from the player node segment they are standing in and the target node. If the distance is too great, we can skip that node.
 
 ## Double the speed of segmentation
 We can speed up the segmentation if we process the points through one by enabling setting option **Settings.FastSegmentationThroughOnePoint** to true.
