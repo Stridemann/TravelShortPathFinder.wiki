@@ -40,7 +40,10 @@ if (absX > _segmentSquareSize || absY > _segmentSquareSize)
 if (absX == _segmentSquareSize || absY == _segmentSquareSize)
 ```
 
-can be replaced and be calculated as radius to be a circle form.
+can be replaced and be calculated as radius to be a circle form:
+
+<img src="https://github-production-user-asset-6210df.s3.amazonaws.com/7633163/237174751-0ba723d3-f81f-4fca-8fa9-ac984adb5ca8.png" width="500">
+
 
 ## Graph optimization
 During segmentation, many small segments were created as artifacts. The **NavGridOptimizer** will optimize the graph by removing segments that are smaller than the value defined in the minSectorSqr parameter.
