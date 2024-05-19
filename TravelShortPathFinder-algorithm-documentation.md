@@ -11,6 +11,9 @@ The core algorithm does not provide the shortest path directly, but it does prov
 
 If you need the shortest sequential path as a result, then a simulation is required. You can use the **AlgorithmUtils.GetShortestPath()** function to obtain the full path.
 
+![FullAlgoDemo](https://user-images.githubusercontent.com/7633163/219960587-623a6fa2-785b-4e80-8dfc-acdc7daff222.gif)
+
+
 # Methodology
 The main idea of the algorithm is to transform the navigation grid into a graph using segmentation and then apply an exploration algorithm to an optimized graph.
 
